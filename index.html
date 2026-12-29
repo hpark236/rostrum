@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROSTRUM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand" id="brandHome">ROSTRUM<span class="dot">.</span></div>
+  <div class="bar-right">
+    <span class="badge" id="statusBadge">ready</span>
+    <button class="ghost" id="btnNavProgress">progress</button>
+    <button class="ghost" id="btnSettings">settings</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <h1>Practice speaking.<br>Get told the truth.</h1>
+      <p class="sub">Pick a format. Get prep time. Speak. Every filler, pause, pitch shift and emphasis is measured, then scored.</p>
+    </div>
+    <div class="grid" id="categoryGrid"></div>
+    <p class="mic-note" id="micNote"></p>
+  </section>
+
+  <!-- ============ SETUP ============ -->
+  <section class="screen" id="screen-setup">
+    <button class="back" data-back="home">back</button>
+    <h2 id="setupTitle">Setup</h2>
+    <p class="sub" id="setupBlurb"></p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <label class="lbl">Topic</label>
+        <div class="row-btns">
+          <button class="mini" id="btnRandomTopic">randomise</button>
+          <select class="mini-select" id="filterSelect"></select>
+        </div>
+      </div>
+      <div id="topicList" class="topic-list"></div>
+      <div class="custom-row">
+        <input type="text" id="customTopic" placeholder="or write your own…">
+        <button class="mini" id="btnUseCustom">use</button>
+      </div>
+    </div>
+
+    <div class="panel" id="sidePanel" hidden>
+      <div class="panel-head"><label class="lbl">Your side</label>
+        <button class="mini" id="btnRandomSide">randomise</button>
+      </div>
+      <div class="seg" id="sideSeg"></div>
+    </div>
+
+    <div class="panel" id="rolePanel" hidden>
+      <div class="panel-head"><label class="lbl">Speaker role</label></div>
+      <div class="seg" id="roleSeg"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><label class="lbl">Timing</label></div>
+      <div class="timing">
+        <div class="time-field">
+          <span>Prep</span>
+          <input type="number" id="prepMins" min="0" max="60" step="0.5">
+          <em>min</em>
+        </div>
+        <div class="time-field">
+          <span>Speech</span>
+          <input type="number" id="speakMins" min="0.5" max="20" step="0.5">
+          <em>min</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="selected-box" id="selectedBox" hidden>
+      <span class="lbl">Selected</span>
+      <p id="selectedText"></p>
+      <p id="selectedMeta" class="meta"></p>
+    </div>
+
+    <button class="primary big" id="btnBegin" disabled>Begin prep</button>
+  </section>
+
+  <!-- ============ PREP ============ -->
+  <section class="screen" id="screen-prep">
+    <div class="stage">
+      <span class="lbl" id="prepLabel">Prep time</span>
+      <div class="clock" id="prepClock">00:30</div>
+      <div class="prompt-card" id="prepPrompt"></div>
+      <textarea id="prepNotes" placeholder="Notes (yours, never scored)…"></textarea>
+      <div class="stage-btns">
+        <button class="primary" id="btnSkipPrep">Skip prep, speak now</button>
+        <button class="ghost" id="btnAbortPrep">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPEAK ============ -->
+  <section class="screen" id="screen-speak">
+    <div class="speak-head">
+      <div class="clock live" id="speakClock">00:00</div>
+      <div class="speak-meta">
+        <span id="speakRoleTag" class="tag"></span>
+        <span id="speakTopicTag" class="topic-tag"></span>
+      </div>
+    </div>
+
+    <div class="meters">
+      <div class="meter">
+        <span class="lbl">Volume</span>
+        <div class="bar-track"><div class="bar-fill" id="volBar"></div></div>
+        <span class="num" id="volNum">-- dB</span>
+      </div>
+      <div class="meter">
+        <span class="lbl">Pitch</span>
+        <div class="bar-track"><div class="bar-fill pitch" id="pitchBar"></div></div>
+        <span class="num" id="pitchNum">-- Hz</span>
+      </div>
+      <div class="meter counters">
+        <div><span class="num big" id="fillerNum">0</span><span class="lbl">fillers</span></div>
+        <div><span class="num big" id="wpmNum">0</span><span class="lbl">wpm</span></div>
+        <div><span class="num big" id="pauseNum">0</span><span class="lbl">pauses</span></div>
+      </div>
+    </div>
+
+    <div class="script-pane" id="scriptPane" hidden></div>
+
+    <div class="transcript" id="liveTranscript"><span class="placeholder">Listening…</span></div>
+
+    <div class="stage-btns">
+      <button class="primary" id="btnStopSpeak">Done speaking</button>
+      <button class="ghost" id="btnAbortSpeak">Discard</button>
+    </div>
+
+    <div class="poi-card" id="poiCard" hidden>
+      <div class="poi-head">
+        <span class="lbl">Point of information</span>
+        <span class="poi-timer" id="poiTimer">8</span>
+      </div>
+      <p id="poiText"></p>
+      <div class="poi-btns">
+        <button class="primary" id="btnTakePOI">Take it</button>
+        <button class="ghost" id="btnDeclinePOI">Declined</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXCHANGE (debate rebuttal) ============ -->
+  <section class="screen" id="screen-exchange">
+    <span class="lbl">Opposition responds</span>
+    <div class="rebuttal-card" id="rebuttalCard"><div class="thinking">Building a case against you…</div></div>
+    <div class="stage-btns">
+      <button class="primary" id="btnRespond">Prep my response</button>
+      <button class="ghost" id="btnSpeakNow">Respond now</button>
+      <button class="ghost" id="btnEndRound">End round, see report</button>
+    </div>
+    <div class="row-btns center">
+      <button class="mini" id="btnReadAloud">read aloud</button>
+      <span class="hint" id="exchangeHint"></span>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="screen" id="screen-report">
+    <div id="reportBody"></div>
+    <div class="stage-btns">
+      <button class="primary" id="btnAgain">Run it again</button>
+      <button class="ghost" id="btnProgress">Progress</button>
+      <button class="ghost" id="btnHome">New session</button>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="screen" id="screen-progress">
+    <button class="back" data-back="home">back</button>
+    <h2>Progress</h2>
+    <p class="sub">Every completed run, kept in this browser. No audio and no transcript is stored, only the numbers.</p>
+    <div id="progressBody"></div>
+    <div class="stage-btns">
+      <button class="ghost" id="btnExportCSV">Export CSV</button>
+      <button class="ghost" id="btnClearHistory">Clear history</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card">
+    <h3>Settings</h3>
+    <label class="field">
+      <span>Anthropic API key (optional)</span>
+      <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off">
+      <em>Enables the AI opponent and AI content scoring. Stored only in this browser. Leave blank to use the built-in offline engine.</em>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="optTTS"> Speak the opponent's rebuttal aloud
+    </label>
+    <label class="check">
+      <input type="checkbox" id="optBeep" checked> Chime when a timer ends
+    </label>
+    <div class="stage-btns">
+      <button class="primary" id="btnSaveSettings">Save</button>
+      <button class="ghost" id="btnCloseSettings">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data-motions.js"></script>
+<script src="js/data-discussion.js"></script>
+<script src="js/data-scripts.js"></script>
+<script src="js/data-words.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/accuracy.js"></script>
+<script src="js/history.js"></script>
+<script src="js/poi.js"></script>
+<script src="js/rebuttal.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
