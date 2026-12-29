@@ -20,7 +20,7 @@ Live: [rostrum-sage.vercel.app](https://rostrum-sage.vercel.app)
 
 **Transcription** (`js/speech.js`). The Web Speech API returns text segments but no word timings. Each segment is stamped with the window it arrived in, and the analysis layer spreads its words across the voiced frames inside that window, so every word carries a loudness and a pitch. Chrome's recogniser stops itself after silence; the wrapper restarts it and keeps one clock across restarts.
 
-**Delivery and content analysis** (`js/analysis.js`). Pace, pauses (classified by length and position), filler words, pitch variety, emphasis, and argumentative markers. All of it runs locally; nothing is sent anywhere.
+**Delivery and content analysis** (`js/analysis.js`). Pace, pauses (classified as breath, rhetorical, hesitation, or dead air by length and position), filler words, pitch variety, emphasis, and argumentative markers. All of it runs locally; nothing is sent anywhere.
 
 **Read-aloud accuracy** (`js/accuracy.js`). Script reading has ground truth, so the transcript is aligned against the text with Needleman-Wunsch to find exactly which words were skipped, swapped, or added.
 
